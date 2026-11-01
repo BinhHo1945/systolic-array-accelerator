@@ -1,0 +1,314 @@
+{
+  "description": "Unsigned matrix-multiply systolic array test vector",
+  "shape": {
+    "a_rows_m": 3,
+    "shared_k": 3,
+    "b_columns_n": 3
+  },
+  "fixed_point": {
+    "operand_interpretation": "unsigned W-bit binary values (0 through 2^W - 1)",
+    "operand_width": 4,
+    "product_width": 8,
+    "accumulator_width": 10,
+    "output_width": 4,
+    "quantization": "least-significant W bits; unsigned modulo 2^W"
+  },
+  "matrix_a": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      2,
+      3,
+      4
+    ],
+    [
+      3,
+      4,
+      5
+    ]
+  ],
+  "matrix_b": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      5,
+      6,
+      7
+    ]
+  ],
+  "expected_accumulator_matrix": [
+    [
+      22,
+      28,
+      34
+    ],
+    [
+      31,
+      40,
+      49
+    ],
+    [
+      40,
+      52,
+      64
+    ]
+  ],
+  "expected_output_matrix": [
+    [
+      6,
+      12,
+      2
+    ],
+    [
+      15,
+      8,
+      1
+    ],
+    [
+      8,
+      4,
+      0
+    ]
+  ],
+  "verilog_words_row_major": {
+    "a": [
+      "0001",
+      "0010",
+      "0011",
+      "0010",
+      "0011",
+      "0100",
+      "0011",
+      "0100",
+      "0101"
+    ],
+    "b": [
+      "0001",
+      "0010",
+      "0011",
+      "0011",
+      "0100",
+      "0101",
+      "0101",
+      "0110",
+      "0111"
+    ],
+    "c_quantized": [
+      "0110",
+      "1100",
+      "0010",
+      "1111",
+      "1000",
+      "0001",
+      "1000",
+      "0100",
+      "0000"
+    ],
+    "c_accumulator": [
+      "0000010110",
+      "0000011100",
+      "0000100010",
+      "0000011111",
+      "0000101000",
+      "0000110001",
+      "0000101000",
+      "0000110100",
+      "0001000000"
+    ]
+  },
+  "compute_stream_schedule": [
+    {
+      "cycle": 0,
+      "left_a_inputs": [
+        {
+          "row": 0,
+          "k": 0,
+          "value": 1,
+          "bits": "0001"
+        }
+      ],
+      "top_b_inputs": [
+        {
+          "k": 0,
+          "column": 0,
+          "value": 1,
+          "bits": "0001"
+        }
+      ]
+    },
+    {
+      "cycle": 1,
+      "left_a_inputs": [
+        {
+          "row": 0,
+          "k": 1,
+          "value": 2,
+          "bits": "0010"
+        },
+        {
+          "row": 1,
+          "k": 0,
+          "value": 2,
+          "bits": "0010"
+        }
+      ],
+      "top_b_inputs": [
+        {
+          "k": 1,
+          "column": 0,
+          "value": 3,
+          "bits": "0011"
+        },
+        {
+          "k": 0,
+          "column": 1,
+          "value": 2,
+          "bits": "0010"
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "left_a_inputs": [
+        {
+          "row": 0,
+          "k": 2,
+          "value": 3,
+          "bits": "0011"
+        },
+        {
+          "row": 1,
+          "k": 1,
+          "value": 3,
+          "bits": "0011"
+        },
+        {
+          "row": 2,
+          "k": 0,
+          "value": 3,
+          "bits": "0011"
+        }
+      ],
+      "top_b_inputs": [
+        {
+          "k": 2,
+          "column": 0,
+          "value": 5,
+          "bits": "0101"
+        },
+        {
+          "k": 1,
+          "column": 1,
+          "value": 4,
+          "bits": "0100"
+        },
+        {
+          "k": 0,
+          "column": 2,
+          "value": 3,
+          "bits": "0011"
+        }
+      ]
+    },
+    {
+      "cycle": 3,
+      "left_a_inputs": [
+        {
+          "row": 1,
+          "k": 2,
+          "value": 4,
+          "bits": "0100"
+        },
+        {
+          "row": 2,
+          "k": 1,
+          "value": 4,
+          "bits": "0100"
+        }
+      ],
+      "top_b_inputs": [
+        {
+          "k": 2,
+          "column": 1,
+          "value": 6,
+          "bits": "0110"
+        },
+        {
+          "k": 1,
+          "column": 2,
+          "value": 5,
+          "bits": "0101"
+        }
+      ]
+    },
+    {
+      "cycle": 4,
+      "left_a_inputs": [
+        {
+          "row": 2,
+          "k": 2,
+          "value": 5,
+          "bits": "0101"
+        }
+      ],
+      "top_b_inputs": [
+        {
+          "k": 2,
+          "column": 2,
+          "value": 7,
+          "bits": "0111"
+        }
+      ]
+    },
+    {
+      "cycle": 5,
+      "left_a_inputs": [],
+      "top_b_inputs": []
+    },
+    {
+      "cycle": 6,
+      "left_a_inputs": [],
+      "top_b_inputs": []
+    }
+  ],
+  "output_shift_order": [
+    {
+      "shift": 1,
+      "result_row": 2,
+      "values": [
+        8,
+        4,
+        0
+      ]
+    },
+    {
+      "shift": 2,
+      "result_row": 1,
+      "values": [
+        15,
+        8,
+        1
+      ]
+    },
+    {
+      "shift": 3,
+      "result_row": 0,
+      "values": [
+        6,
+        12,
+        2
+      ]
+    }
+  ]
+}
