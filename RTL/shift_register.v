@@ -5,7 +5,7 @@ module shift_register #(
 (
     input wire clk, rst_n,
     input wire signed [7:0] in,
-    output reg signed [7:0] out
+    output wire signed [7:0] out
 );
 
     reg signed [7:0] pipeline [0:DEPTH-1];

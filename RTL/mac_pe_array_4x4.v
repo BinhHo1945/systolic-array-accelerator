@@ -4,7 +4,7 @@ module mac_pe_array_4x4 (
     input wire clk, rst_n, accum_en, drain_en,
     input wire signed [7:0] a_in [0:3], 
     input wire signed [7:0] b_in [0:3],
-    output reg signed [19:0] sum_out [0:3]
+    output wire signed [19:0] sum_out [0:3]
 );
 
     // Internal wires to connect the processing elements
