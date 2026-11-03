@@ -7,7 +7,7 @@ module serial_in_parallel_out (
     output reg signed [7:0] parallel_out_2, parallel_out_3
 );
 
-    reg [1:0] counter;
+    // reg [1:0] counter;
     // reg [7:0] pipeline [0:2]; // 3-stage pipeline for 4 bytes
     reg signed [7:0] buffer [0:15]; // 16-byte buffer for 4x4 array
     integer i;
