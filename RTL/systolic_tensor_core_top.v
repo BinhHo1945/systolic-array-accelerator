@@ -26,14 +26,16 @@ module systolic_tensor_core_top (
     );
 
     serial_in_parallel_out sipo_a (
-        .clk(clk), .rst_n(rst_n), .shift_en(sipo_shift_en),
+        .clk(clk), .rst_n(rst_n), 
+        .shift_en(sipo_shift_en), .compute_en(pe_accum_en),
         .serial_in(data_in_a), 
         .parallel_out_0(sipo_a_out[0]), .parallel_out_1(sipo_a_out[1]),
         .parallel_out_2(sipo_a_out[2]), .parallel_out_3(sipo_a_out[3])
     );
 
     serial_in_parallel_out sipo_b (
-        .clk(clk), .rst_n(rst_n), .shift_en(sipo_shift_en),
+        .clk(clk), .rst_n(rst_n), 
+        .shift_en(sipo_shift_en), .compute_en(pe_accum_en),
         .serial_in(data_in_b), 
         .parallel_out_0(sipo_b_out[0]), .parallel_out_1(sipo_b_out[1]),
         .parallel_out_2(sipo_b_out[2]), .parallel_out_3(sipo_b_out[3])
