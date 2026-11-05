@@ -1,0 +1,12 @@
+BEGIN 1:systolic_array_4x4:fast:work
+    sum_pipe :  1:tb_matrix_multiplier_4x4:fast:work
+END 
+BEGIN 1:input_shift_buffer:fast:work
+    buffer_0 :  1:tb_matrix_multiplier_4x4:fast:work
+    buffer_1 :  1:tb_matrix_multiplier_4x4:fast:work
+    buffer_2 :  1:tb_matrix_multiplier_4x4:fast:work
+    buffer_3 :  1:tb_matrix_multiplier_4x4:fast:work
+END 
+BEGIN 1:systolic_controller:fast:work
+    done :  1:tb_matrix_multiplier_4x4:fast:work
+END 

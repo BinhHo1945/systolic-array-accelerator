@@ -1,0 +1,5 @@
+BEGIN 1:systolic_array_4x4:fast:work
+    b_pipe :  1:tb_systolic_array_4x4:fast:work
+    sum_pipe :  1:tb_systolic_array_4x4:fast:work
+    a_pipe :  1:tb_systolic_array_4x4:fast:work
+END 

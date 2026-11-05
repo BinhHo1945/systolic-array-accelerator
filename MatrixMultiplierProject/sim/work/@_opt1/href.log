@@ -1,0 +1,24 @@
+BEGIN 1:input_shift_buffer:fast:work
+    buffer_0 :  1:tb_matrix_multiplier:fast:work
+    buffer_1 :  1:tb_matrix_multiplier:fast:work
+    buffer_2 :  1:tb_matrix_multiplier:fast:work
+    buffer_3 :  1:tb_matrix_multiplier:fast:work
+END 
+BEGIN 1:output_shift_buffer:fast:work
+    buffer_1 :  1:tb_matrix_multiplier:fast:work
+    buffer_3 :  1:tb_matrix_multiplier:fast:work
+    buffer_0 :  1:tb_matrix_multiplier:fast:work
+    buffer_2 :  1:tb_matrix_multiplier:fast:work
+END 
+BEGIN 1:systolic_controller:fast:work
+    compute_enable :  1:tb_matrix_multiplier:fast:work
+    output_buffer_shift_enable :  1:tb_matrix_multiplier:fast:work
+    input_buffer_shift_enable :  1:tb_matrix_multiplier:fast:work
+    accumulator_shift_enable :  1:tb_matrix_multiplier:fast:work
+    done :  1:tb_matrix_multiplier:fast:work
+END 
+BEGIN 1:systolic_array_4x4:fast:work
+    b_pipe :  1:tb_matrix_multiplier:fast:work
+    sum_pipe :  1:tb_matrix_multiplier:fast:work
+    a_pipe :  1:tb_matrix_multiplier:fast:work
+END 

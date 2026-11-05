@@ -1,0 +1,441 @@
+# ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
+# vsim -c work.tb_matrix_multiplier -l sim/tb_matrix_multiplier.log -do "run -all; quit -f" 
+# Start time: 13:16:31 on Nov 05,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading work.tb_matrix_multiplier(fast)
+# run -all
+# Reset ABuffer=[0,0,0,0], BBuffer=[0,0,0,0]
+# Cycle 1: in=(A=1,B=1) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,1], BBuffer=[0,0,0,1], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 2: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,1,0], BBuffer=[0,0,1,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 3: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,1,0,0], BBuffer=[0,1,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 4: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[1,0,0,0], BBuffer=[1,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 5: in=(A=2,B=5) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,2], BBuffer=[0,0,0,5], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 6: in=(A=5,B=2) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,2,5], BBuffer=[0,0,5,2], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 7: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,2,5,0], BBuffer=[0,5,2,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 8: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[2,5,0,0], BBuffer=[5,2,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [1,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 9: in=(A=3,B=9) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[5,0,0,3], BBuffer=[2,0,0,9], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [2,1,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [5,2,0,0] [1,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [11,2,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 10: in=(A=6,B=6) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,3,6], BBuffer=[0,0,9,6], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [2,1,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [5,2,0,0] [1,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [11,2,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 11: in=(A=9,B=3) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,3,6,9], BBuffer=[0,9,6,3], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [2,1,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [5,2,0,0] [1,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [11,2,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 12: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[3,6,9,0], BBuffer=[9,6,3,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [2,1,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE B registers: [5,2,0,0] [1,0,0,0] [0,0,0,0] [0,0,0,0]
+#   PE accumulators: [11,2,0,0] [5,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 13: in=(A=4,B=13) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[6,9,0,4], BBuffer=[6,3,0,13], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [3,2,1,0] [6,5,0,0] [9,0,0,0] [0,0,0,0]
+#   PE B registers: [9,6,3,0] [5,2,0,0] [1,0,0,0] [0,0,0,0]
+#   PE accumulators: [38,14,3,0] [35,10,0,0] [9,0,0,0] [0,0,0,0]
+# 
+# Cycle 14: in=(A=7,B=10) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[9,0,4,7], BBuffer=[3,0,13,10], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [3,2,1,0] [6,5,0,0] [9,0,0,0] [0,0,0,0]
+#   PE B registers: [9,6,3,0] [5,2,0,0] [1,0,0,0] [0,0,0,0]
+#   PE accumulators: [38,14,3,0] [35,10,0,0] [9,0,0,0] [0,0,0,0]
+# 
+# Cycle 15: in=(A=10,B=7) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,4,7,10], BBuffer=[0,13,10,7], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [3,2,1,0] [6,5,0,0] [9,0,0,0] [0,0,0,0]
+#   PE B registers: [9,6,3,0] [5,2,0,0] [1,0,0,0] [0,0,0,0]
+#   PE accumulators: [38,14,3,0] [35,10,0,0] [9,0,0,0] [0,0,0,0]
+# 
+# Cycle 16: in=(A=13,B=4) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[4,7,10,13], BBuffer=[13,10,7,4], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [3,2,1,0] [6,5,0,0] [9,0,0,0] [0,0,0,0]
+#   PE B registers: [9,6,3,0] [5,2,0,0] [1,0,0,0] [0,0,0,0]
+#   PE accumulators: [38,14,3,0] [35,10,0,0] [9,0,0,0] [0,0,0,0]
+# 
+# Cycle 17: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[7,10,13,0], BBuffer=[10,7,4,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [4,3,2,1] [7,6,5,0] [10,9,0,0] [13,0,0,0]
+#   PE B registers: [13,10,7,4] [9,6,3,0] [5,2,0,0] [1,0,0,0]
+#   PE accumulators: [90,44,17,4] [98,46,15,0] [59,18,0,0] [13,0,0,0]
+# 
+# Cycle 18: in=(A=8,B=14) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[10,13,0,8], BBuffer=[7,4,0,14], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [4,3,2,1] [7,6,5,0] [10,9,0,0] [13,0,0,0]
+#   PE B registers: [13,10,7,4] [9,6,3,0] [5,2,0,0] [1,0,0,0]
+#   PE accumulators: [90,44,17,4] [98,46,15,0] [59,18,0,0] [13,0,0,0]
+# 
+# Cycle 19: in=(A=11,B=11) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[13,0,8,11], BBuffer=[4,0,14,11], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [4,3,2,1] [7,6,5,0] [10,9,0,0] [13,0,0,0]
+#   PE B registers: [13,10,7,4] [9,6,3,0] [5,2,0,0] [1,0,0,0]
+#   PE accumulators: [90,44,17,4] [98,46,15,0] [59,18,0,0] [13,0,0,0]
+# 
+# Cycle 20: in=(A=14,B=8) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,8,11,14], BBuffer=[0,14,11,8], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [4,3,2,1] [7,6,5,0] [10,9,0,0] [13,0,0,0]
+#   PE B registers: [13,10,7,4] [9,6,3,0] [5,2,0,0] [1,0,0,0]
+#   PE accumulators: [90,44,17,4] [98,46,15,0] [59,18,0,0] [13,0,0,0]
+# 
+# Cycle 21: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[8,11,14,0], BBuffer=[14,11,8,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,4,3,2] [8,7,6,5] [11,10,9,0] [14,13,0,0]
+#   PE B registers: [0,14,11,8] [13,10,7,4] [9,6,3,0] [5,2,0,0]
+#   PE accumulators: [90,100,50,20] [202,116,57,20] [158,78,27,0] [83,26,0,0]
+# 
+# Cycle 22: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[11,14,0,0], BBuffer=[11,8,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,4,3,2] [8,7,6,5] [11,10,9,0] [14,13,0,0]
+#   PE B registers: [0,14,11,8] [13,10,7,4] [9,6,3,0] [5,2,0,0]
+#   PE accumulators: [90,100,50,20] [202,116,57,20] [158,78,27,0] [83,26,0,0]
+# 
+# Cycle 23: in=(A=12,B=15) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[14,0,0,12], BBuffer=[8,0,0,15], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,4,3,2] [8,7,6,5] [11,10,9,0] [14,13,0,0]
+#   PE B registers: [0,14,11,8] [13,10,7,4] [9,6,3,0] [5,2,0,0]
+#   PE accumulators: [90,100,50,20] [202,116,57,20] [158,78,27,0] [83,26,0,0]
+# 
+# Cycle 24: in=(A=15,B=12) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,12,15], BBuffer=[0,0,15,12], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,4,3,2] [8,7,6,5] [11,10,9,0] [14,13,0,0]
+#   PE B registers: [0,14,11,8] [13,10,7,4] [9,6,3,0] [5,2,0,0]
+#   PE accumulators: [90,100,50,20] [202,116,57,20] [158,78,27,0] [83,26,0,0]
+# 
+# Cycle 25: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,12,15,0], BBuffer=[0,15,12,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,4,3] [0,8,7,6] [12,11,10,9] [15,14,13,0]
+#   PE B registers: [0,0,15,12] [0,14,11,8] [13,10,7,4] [9,6,3,0]
+#   PE accumulators: [90,100,110,56] [202,228,134,68] [314,188,97,36] [218,110,39,0]
+# 
+# Cycle 26: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[12,15,0,0], BBuffer=[15,12,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,4,3] [0,8,7,6] [12,11,10,9] [15,14,13,0]
+#   PE B registers: [0,0,15,12] [0,14,11,8] [13,10,7,4] [9,6,3,0]
+#   PE accumulators: [90,100,110,56] [202,228,134,68] [314,188,97,36] [218,110,39,0]
+# 
+# Cycle 27: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[15,0,0,0], BBuffer=[12,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,4,3] [0,8,7,6] [12,11,10,9] [15,14,13,0]
+#   PE B registers: [0,0,15,12] [0,14,11,8] [13,10,7,4] [9,6,3,0]
+#   PE accumulators: [90,100,110,56] [202,228,134,68] [314,188,97,36] [218,110,39,0]
+# 
+# Cycle 28: in=(A=16,B=16) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,16], BBuffer=[0,0,0,16], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,4,3] [0,8,7,6] [12,11,10,9] [15,14,13,0]
+#   PE B registers: [0,0,15,12] [0,14,11,8] [13,10,7,4] [9,6,3,0]
+#   PE accumulators: [90,100,110,56] [202,228,134,68] [314,188,97,36] [218,110,39,0]
+# 
+# Cycle 29: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,16,0], BBuffer=[0,0,16,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,4] [0,0,8,7] [0,12,11,10] [16,15,14,13]
+#   PE B registers: [0,0,0,16] [0,0,15,12] [0,14,11,8] [13,10,7,4]
+#   PE accumulators: [90,100,110,120] [202,228,254,152] [314,356,218,116] [426,260,137,52]
+# 
+# Cycle 30: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,16,0,0], BBuffer=[0,16,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,4] [0,0,8,7] [0,12,11,10] [16,15,14,13]
+#   PE B registers: [0,0,0,16] [0,0,15,12] [0,14,11,8] [13,10,7,4]
+#   PE accumulators: [90,100,110,120] [202,228,254,152] [314,356,218,116] [426,260,137,52]
+# 
+# Cycle 31: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[16,0,0,0], BBuffer=[16,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,4] [0,0,8,7] [0,12,11,10] [16,15,14,13]
+#   PE B registers: [0,0,0,16] [0,0,15,12] [0,14,11,8] [13,10,7,4]
+#   PE accumulators: [90,100,110,120] [202,228,254,152] [314,356,218,116] [426,260,137,52]
+# 
+# Cycle 32: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,4] [0,0,8,7] [0,12,11,10] [16,15,14,13]
+#   PE B registers: [0,0,0,16] [0,0,15,12] [0,14,11,8] [13,10,7,4]
+#   PE accumulators: [90,100,110,120] [202,228,254,152] [314,356,218,116] [426,260,137,52]
+# 
+# Cycle 33: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,8] [0,0,12,11] [0,16,15,14]
+#   PE B registers: [0,0,0,0] [0,0,0,16] [0,0,15,12] [0,14,11,8]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,248] [426,484,302,164]
+# 
+# Cycle 34: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,8] [0,0,12,11] [0,16,15,14]
+#   PE B registers: [0,0,0,0] [0,0,0,16] [0,0,15,12] [0,14,11,8]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,248] [426,484,302,164]
+# 
+# Cycle 35: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,8] [0,0,12,11] [0,16,15,14]
+#   PE B registers: [0,0,0,0] [0,0,0,16] [0,0,15,12] [0,14,11,8]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,248] [426,484,302,164]
+# 
+# Cycle 36: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,8] [0,0,12,11] [0,16,15,14]
+#   PE B registers: [0,0,0,0] [0,0,0,16] [0,0,15,12] [0,14,11,8]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,248] [426,484,302,164]
+# 
+# Cycle 37: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,12] [0,0,16,15]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,16] [0,0,15,12]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,440] [426,484,542,344]
+# 
+# Cycle 38: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,12] [0,0,16,15]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,16] [0,0,15,12]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,440] [426,484,542,344]
+# 
+# Cycle 39: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,12] [0,0,16,15]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,16] [0,0,15,12]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,440] [426,484,542,344]
+# 
+# Cycle 40: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=1 compute=0 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,12] [0,0,16,15]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,16] [0,0,15,12]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,440] [426,484,542,344]
+# 
+# Cycle 41: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=1 drain=0 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [90,100,110,120] [202,228,254,280] [314,356,398,440] [426,484,542,600]
+# 
+# Cycle 42: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=1 output_shift=0] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[127,127,127,127], current_output=127
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [90,100,110,120] [202,228,254,280] [314,356,398,440]
+# 
+# Cycle 43: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=127
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[127,127,127,0], current_output=127
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [90,100,110,120] [202,228,254,280] [314,356,398,440]
+# 
+# Cycle 44: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=127
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[127,127,0,0], current_output=127
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [90,100,110,120] [202,228,254,280] [314,356,398,440]
+# 
+# Cycle 45: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=127
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[127,0,0,0], current_output=127
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [90,100,110,120] [202,228,254,280] [314,356,398,440]
+# 
+# Cycle 46: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=1 output_shift=1] emitted=127
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[107,127,127,127], current_output=107
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [90,100,110,120] [202,228,254,280]
+# 
+# Cycle 47: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=107
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[127,127,127,0], current_output=127
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [90,100,110,120] [202,228,254,280]
+# 
+# Cycle 48: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=127
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[127,127,0,0], current_output=127
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [90,100,110,120] [202,228,254,280]
+# 
+# Cycle 49: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=127
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[127,0,0,0], current_output=127
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [90,100,110,120] [202,228,254,280]
+# 
+# Cycle 50: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=1 output_shift=1] emitted=127
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[51,64,77,90], current_output=51
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [90,100,110,120]
+# 
+# Cycle 51: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=51
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[64,77,90,0], current_output=64
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [90,100,110,120]
+# 
+# Cycle 52: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=64
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[77,90,0,0], current_output=77
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [90,100,110,120]
+# 
+# Cycle 53: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=77
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[90,0,0,0], current_output=90
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [90,100,110,120]
+# 
+# Cycle 54: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=1 output_shift=1] emitted=90
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,5,10], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 55: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,5,10,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 56: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=0
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[5,10,0,0], current_output=5
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 57: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=5
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[10,0,0,0], current_output=10
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Cycle 58: in=(A=0,B=0) quantization=[bias=-100 shift=1] controls=[load=0 compute=0 drain=0 output_shift=1] emitted=10
+#   ABuffer=[0,0,0,0], BBuffer=[0,0,0,0], OBuffer=[0,0,0,0], current_output=0
+#   PE A registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE B registers: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,16]
+#   PE accumulators: [0,0,0,0] [0,0,0,0] [0,0,0,0] [0,0,0,0]
+# 
+# Input matrix A (row-major):
+#   [1, 2, 3, 4]
+#   [5, 6, 7, 8]
+#   [9, 10, 11, 12]
+#   [13, 14, 15, 16]
+# Input matrix B (row-major):
+#   [1, 2, 3, 4]
+#   [5, 6, 7, 8]
+#   [9, 10, 11, 12]
+#   [13, 14, 15, 16]
+# Output matrix (row-major, bias + ReLU + scale + saturation):
+#   [0, 0, 5, 10]
+#   [51, 64, 77, 90]
+#   [107, 127, 127, 127]
+#   [127, 127, 127, 127]
+# Case 1 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 2 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 3 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 4 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 5 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 6 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 7 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 8 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 9 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 10 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 11 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 12 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 13 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 14 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 15 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 16 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 17 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 18 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 19 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 20 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 21 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 22 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 23 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 24 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 25 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 26 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 27 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 28 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 29 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 30 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 31 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 32 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 33 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 34 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 35 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 36 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 37 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 38 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 39 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 40 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 41 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 42 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 43 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 44 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 45 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 46 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 47 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 48 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 49 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 50 passed: all 16 bias/ReLU/scaled outputs verified
+# Case 51 passed: all 16 bias/ReLU/scaled outputs verified
+# PASS tb_matrix_multiplier: 51 deterministic and random cases verified
+# ** Note: $finish    : tb/tb_matrix_multiplier.v(236)
+#    Time: 30600 ns  Iteration: 1  Instance: /tb_matrix_multiplier
+# End time: 13:16:31 on Nov 05,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
