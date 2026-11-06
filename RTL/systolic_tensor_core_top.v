@@ -38,8 +38,8 @@ module systolic_tensor_core_top (
         .clk(clk), .rst_n(rst_n), 
         .shift_en(sipo_shift_en), .compute_en(pe_accum_en),
         .serial_in(data_in_b), 
-        .parallel_out_0(sipo_b_out[0]), .parallel_out_1(sipo_b_out[1]),
-        .parallel_out_2(sipo_b_out[2]), .parallel_out_3(sipo_b_out[3])
+        .parallel_out_0(sipo_b_out[7:0]),   .parallel_out_1(sipo_b_out[15:8]),
+		  .parallel_out_2(sipo_b_out[23:16]), .parallel_out_3(sipo_b_out[31:24])
     );
 
     skew_network skew_a (
