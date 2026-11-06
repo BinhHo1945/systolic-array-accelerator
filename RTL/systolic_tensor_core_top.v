@@ -11,13 +11,14 @@ module systolic_tensor_core_top (
     // FSM driven enables
     wire sipo_shift_en, pe_accum_en, pe_drain_en, piso_load, piso_shift_en;
 
-    wire signed [7:0] sipo_a_out [0:3]; // SIPO to skew
-    wire signed [7:0] skew_a_out [0:3]; // Skew to MAC array
-    wire signed [7:0] sipo_b_out [0:3];
-    wire signed [7:0] skew_b_out [0:3];
+	 // Flattened buses (element k occupies bits [k*W +: W])
+	 wire [31:0] sipo_a_out; // SIPO to skew, 4 x 8 bits
+	 wire [31:0] skew_a_out; // Skew to MAC array, 4 x 8 bits
+	 wire [31:0] sipo_b_out;
+	 wire [31:0] skew_b_out;
 
-    wire signed [19:0] array_col_sums [0:3]; // MAC array to post processor
-    wire signed [7:0] quantized_cols [0:3]; // Post processor to PISO
+	 wire [79:0] array_col_sums; // MAC array to post processor, 4 x 20 bits
+	 wire [31:0] quantized_cols; // Post processor to PISO, 4 x 8 bits
 
     main_control_fsm fsm (
         .clk(clk), .rst_n(rst_n), .start(start),
@@ -29,8 +30,8 @@ module systolic_tensor_core_top (
         .clk(clk), .rst_n(rst_n), 
         .shift_en(sipo_shift_en), .compute_en(pe_accum_en),
         .serial_in(data_in_a), 
-        .parallel_out_0(sipo_a_out[0]), .parallel_out_1(sipo_a_out[1]),
-        .parallel_out_2(sipo_a_out[2]), .parallel_out_3(sipo_a_out[3])
+        .parallel_out_0(sipo_a_out[7:0]),   .parallel_out_1(sipo_a_out[15:8]),
+		  .parallel_out_2(sipo_a_out[23:16]), .parallel_out_3(sipo_a_out[31:24])
     );
 
     serial_in_parallel_out sipo_b (
@@ -63,18 +64,18 @@ module systolic_tensor_core_top (
     generate
         for (i = 0; i < 4; i = i + 1) begin : post_processing
             post_processor pp (
-                .raw_sum_in(array_col_sums[i]),
+                .raw_sum_in(array_col_sums[i*20 +: 20]),
                 .bias_val(bias_val),
                 .shift_scale(shift_scale),
-                .quantized_out(quantized_cols[i])
+                .quantized_out(quantized_cols[i*8 +: 8])
             );
         end
     endgenerate
 
     parallel_in_serial_out piso (
         .clk(clk), .rst_n(rst_n), .load_en(piso_load), .shift_en(piso_shift_en),
-        .parallel_in_0(quantized_cols[0]), .parallel_in_1(quantized_cols[1]),
-        .parallel_in_2(quantized_cols[2]), .parallel_in_3(quantized_cols[3]),
+        .parallel_in_0(quantized_cols[7:0]),   .parallel_in_1(quantized_cols[15:8]),
+        .parallel_in_2(quantized_cols[23:16]), .parallel_in_3(quantized_cols[31:24]),
         .serial_out(data_out_c)
     );
 

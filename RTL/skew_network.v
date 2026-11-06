@@ -1,29 +1,25 @@
-// Skew Network staggers the input arrays across time so they hit the 
+// Skew Network staggers the input arrays across time so they hit the
 // Processing Elements at the exact right clock cycle.
 module skew_network (
     input wire clk, rst_n,
-    input wire signed [7:0] in_bus [0:3],
-    output wire signed [7:0] out_bus [0:3]
+    input wire [31:0] in_bus,    // {in3, in2, in1, in0}, 8 bits each
+    output wire [31:0] out_bus   // {out3, out2, out1, out0}, 8 bits each
 );
 
     genvar i;
     generate
         for (i = 0; i < 4; i = i + 1) begin : skew_delays
-            // If depth is 0, we can't instantiate a 0-length shift register.
-            // It just passes straight through as a wire.
             if (i == 0) begin
-                assign out_bus[i] = in_bus[i];
-            end 
-            // For rows 1, 2, and 3, instantiate your shift register
-            // and pass 'i' as the DEPTH parameter.
-            else begin
+                // Depth 0: straight through
+                assign out_bus[i*8 +: 8] = in_bus[i*8 +: 8];
+            end else begin
                 shift_register #(
                     .DEPTH(i)
                 ) delay_line (
                     .clk(clk),
                     .rst_n(rst_n),
-                    .in(in_bus[i]),
-                    .out(out_bus[i])
+                    .in(in_bus[i*8 +: 8]),
+                    .out(out_bus[i*8 +: 8])
                 );
             end
         end

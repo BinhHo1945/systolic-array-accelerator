@@ -3,8 +3,8 @@
 module serial_in_parallel_out (
     input wire clk, rst_n, shift_en, compute_en,
     input wire signed [7:0] serial_in,
-    output reg signed [7:0] parallel_out_0, parallel_out_1, 
-    output reg signed [7:0] parallel_out_2, parallel_out_3
+    output wire signed [7:0] parallel_out_0, parallel_out_1, 
+    output wire signed [7:0] parallel_out_2, parallel_out_3
 );
 
     // reg [1:0] counter;
