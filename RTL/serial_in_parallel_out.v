@@ -13,10 +13,10 @@ module serial_in_parallel_out (
     integer i;
 
     // The outputs always look at the bottom 4 bytes of the buffer
-    assign parallel_out_0 = buffer[0];
-    assign parallel_out_1 = buffer[1];
-    assign parallel_out_2 = buffer[2];
-    assign parallel_out_3 = buffer[3];
+    assign parallel_out_0 = compute_en ? buffer[0] : 8'sd0;
+    assign parallel_out_1 = compute_en ? buffer[1] : 8'sd0;
+    assign parallel_out_2 = compute_en ? buffer[2] : 8'sd0;
+    assign parallel_out_3 = compute_en ? buffer[3] : 8'sd0;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
