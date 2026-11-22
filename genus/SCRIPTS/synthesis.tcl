@@ -12,7 +12,7 @@ puts "Hostname : [info hostname]"
 ##############################################################################
 
 
-set DESIGN DESIGN_NAME<>
+set DESIGN systolic_tensor_core_top
 set GEN_EFF medium
 set MAP_OPT_EFF high
 set DATE [clock format [clock seconds] -format "%b%d-%T"] 
@@ -59,7 +59,17 @@ set_db / .lp_insert_clock_gating false
 ####################################################################
 
 
-read_hdl { <HDL_FILES>} 
+read_hdl {
+    ../RTL/shift_register.v
+    ../RTL/serial_in_parallel_out.v
+    ../RTL/parallel_in_serial_out.v
+    ../RTL/skew_network.v
+    ../RTL/processing_element.v
+    ../RTL/mac_pe_array_4x4.v
+    ../RTL/post_processor.v
+    ../RTL/main_control_fsm.v
+    ../RTL/systolic_tensor_core_top.v
+}
 
 elaborate $DESIGN
 puts "Runtime & Memory after 'read_hdl'"
