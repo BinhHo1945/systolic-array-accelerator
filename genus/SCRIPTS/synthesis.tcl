@@ -83,7 +83,7 @@ check_design -unresolved
 ## Constraints Setup
 ####################################################################
 
-read_sdc ./SDC/soc_top.sdc
+read_sdc ../SDC/soc_top.sdc
 puts "The number of exceptions is [llength [vfind "design:$DESIGN" -exception *]]"
 
 
